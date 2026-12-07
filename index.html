@@ -1,39 +1,514 @@
 <!DOCTYPE html>
-<!-- saved from url=(0064)file:///C:/Users/DG/Downloads/deepseek_html_20261207_0922de.html -->
-<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
+<html lang="es">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Comunidad de negocios | Portal empresarial</title>
-<meta name="description" content="Espacio colaborativo para empresas y emprendedores: directorio, eventos, recursos y contacto.">
-<meta name="robots" content="noindex, follow">
-<link rel="canonical" href="https://plazaempresas.example/">
-<link rel="preconnect" href="https://fonts.googleapis.com/">
-<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="anonymous">
-<link rel="stylesheet" href="./index_files/css2">
-<!-- PEGAR HASH SRI AQUÍ: integrity="sha384-..." crossorigin="anonymous" (Google Fonts rota URLs por UA; alternativa: self-host) -->
-<link rel="stylesheet" href="file:///C:/Users/DG/Downloads/styles.css">
-<script src="file:///C:/Users/DG/Downloads/app.js" defer=""></script>
+<meta name="description" content="Espacio colaborativo para empresas y emprendedores: directorio, eventos, recursos y más.">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --azul: #0d2f63;
+    --azul-claro: #2d6cdf;
+    --cian: #12b3c7;
+    --dorado: #f2b705;
+    --naranja: #ff7a1a;
+    --gris: #f4f6fa;
+    --borde: #e1e6ef;
+    --texto: #101a2e;
+    --suave: #5a6478;
+    --blanco: #ffffff;
+    --sombra: 0 4px 18px rgba(13, 47, 99, 0.09);
+    --sombra-fuerte: 0 18px 45px rgba(13, 47, 99, 0.16);
+    --radio: 16px;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    color: var(--texto);
+    background: var(--blanco);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  a { color: var(--azul-claro); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .container { width: 92%; max-width: 1200px; margin: 0 auto; }
+
+  /* ===== TOPBAR ===== */
+  .topbar {
+    background: linear-gradient(90deg, var(--azul), var(--azul-claro));
+    color: #fff;
+    text-align: center;
+    font-size: 0.82rem;
+    padding: 9px 16px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+  }
+  .topbar strong { color: var(--dorado); }
+
+  /* ===== HEADER ===== */
+  header {
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--borde);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+  .logo { display: flex; align-items: center; gap: 10px; color: var(--azul); text-decoration: none; }
+  .logo:hover { text-decoration: none; }
+  .logo-icon {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--azul), var(--cian));
+    color: #fff; display: grid; place-items: center;
+    font-weight: 900; font-size: 1rem;
+    box-shadow: 0 6px 16px rgba(18,179,199,0.35);
+  }
+  .logo strong { display: block; font-size: 1.08rem; line-height: 1.1; }
+  .logo small { display: block; font-size: 0.66rem; color: var(--suave); font-weight: 500; letter-spacing: 0.4px; }
+  nav ul { list-style: none; display: flex; gap: 22px; align-items: center; }
+  nav a {
+    color: var(--texto); font-weight: 600; font-size: 0.9rem;
+    padding: 6px 0; position: relative;
+  }
+  nav a:hover { color: var(--azul-claro); text-decoration: none; }
+  nav a::after {
+    content: ''; position: absolute; left: 0; bottom: -2px;
+    width: 0; height: 2px; background: var(--dorado); transition: width 0.25s;
+  }
+  nav a:hover::after { width: 100%; }
+  .nav-cta {
+    background: var(--azul); color: #fff !important;
+    padding: 9px 18px !important; border-radius: 999px;
+    font-size: 0.85rem !important;
+  }
+  .nav-cta:hover { background: var(--azul-claro); }
+  .nav-cta::after { display: none; }
+  .menu-toggle {
+    display: none; background: none; border: none;
+    font-size: 1.7rem; color: var(--azul); cursor: pointer;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, #0d2f63 0%, #1a4ba0 45%, #12b3c7 100%);
+    background-size: 200% 200%;
+    animation: gradShift 14s ease infinite;
+    color: #fff;
+    padding: 80px 0 100px;
+    position: relative;
+    overflow: hidden;
+  }
+  @keyframes gradShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  .hero::before, .hero::after {
+    content: ''; position: absolute; border-radius: 50%;
+    background: rgba(255,255,255,0.08); filter: blur(6px);
+  }
+  .hero::before { width: 420px; height: 420px; right: -120px; top: -120px; }
+  .hero::after { width: 300px; height: 300px; left: -100px; bottom: -120px; }
+  .hero-grid {
+    display: grid; grid-template-columns: 1.15fr 0.85fr;
+    gap: 46px; align-items: center; position: relative; z-index: 2;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 7px 16px; border-radius: 999px;
+    font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.6px; text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero-badge .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--dorado);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+  .hero h1 {
+    font-size: clamp(1.9rem, 4.2vw, 3rem);
+    line-height: 1.12; margin-bottom: 18px;
+    letter-spacing: -0.5px;
+  }
+  .hero h1 span {
+    background: linear-gradient(90deg, var(--dorado), var(--naranja));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero p { font-size: 1.05rem; opacity: 0.95; margin-bottom: 30px; max-width: 560px; }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 14px; }
+  .btn {
+    display: inline-block; padding: 14px 28px; border-radius: 999px;
+    font-weight: 700; font-size: 0.92rem;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    border: none; cursor: pointer;
+  }
+  .btn:hover { transform: translateY(-3px); text-decoration: none; box-shadow: 0 12px 26px rgba(0,0,0,0.22); }
+  .btn-primary { background: linear-gradient(90deg, var(--dorado), var(--naranja)); color: #1a2233; }
+  .btn-outline { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.7); }
+  .btn-outline:hover { background: rgba(255,255,255,0.12); }
+
+  /* Hero card */
+  .hero-card {
+    background: rgba(255,255,255,0.11);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: var(--radio);
+    padding: 28px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .hero-card h3 { font-size: 1.02rem; margin-bottom: 16px; color: var(--dorado); }
+  .hero-card ul { list-style: none; }
+  .hero-card li {
+    padding: 10px 0; border-bottom: 1px dashed rgba(255,255,255,0.22);
+    font-size: 0.9rem; display: flex; gap: 10px; align-items: flex-start;
+  }
+  .hero-card li:last-child { border-bottom: none; }
+  .hero-card li::before {
+    content: '✓'; color: var(--dorado); font-weight: 900; flex-shrink: 0;
+  }
+
+  /* ===== STATS ===== */
+  .stats {
+    background: var(--blanco);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-fuerte);
+    padding: 32px 20px;
+    margin-top: -60px;
+    position: relative;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    text-align: center;
+  }
+  .stat { padding: 10px; }
+  .stat .num {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 900; color: var(--azul);
+    line-height: 1;
+    margin-bottom: 6px;
+    background: linear-gradient(90deg, var(--azul), var(--cian));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .stat .label { font-size: 0.82rem; color: var(--suave); font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; }
+
+  /* ===== SECCIONES ===== */
+  section { padding: 80px 0; }
+  .section-alt { background: var(--gris); }
+  .section-head { text-align: center; max-width: 760px; margin: 0 auto 50px; }
+  .section-head .eyebrow {
+    color: var(--azul-claro); font-weight: 700; font-size: 0.8rem;
+    letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; display: block;
+  }
+  .section-head h2 {
+    font-size: clamp(1.55rem, 3.2vw, 2.25rem);
+    margin-bottom: 14px;
+    letter-spacing: -0.3px;
+  }
+  .section-head p { color: var(--suave); font-size: 1.02rem; }
+
+  /* ===== CARDS 2 ===== */
+  .cards-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
+  .card {
+    background: var(--blanco); border: 1px solid var(--borde);
+    border-radius: var(--radio); padding: 32px;
+    box-shadow: var(--sombra);
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .card:hover { transform: translateY(-6px); box-shadow: var(--sombra-fuerte); }
+  .card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 100%; height: 4px;
+    background: linear-gradient(90deg, var(--azul), var(--cian));
+  }
+  .card.alt::before { background: linear-gradient(90deg, var(--dorado), var(--naranja)); }
+  .card h3 { font-size: 1.18rem; margin-bottom: 10px; }
+  .card p { color: var(--suave); font-size: 0.93rem; margin-bottom: 18px; }
+  .card ul { list-style: none; }
+  .card li {
+    padding: 8px 0 8px 26px; position: relative; font-size: 0.9rem;
+  }
+  .card li::before {
+    content: '→'; position: absolute; left: 0;
+    color: var(--azul-claro); font-weight: 700;
+  }
+  .card.alt li::before { color: var(--naranja); }
+
+  /* ===== BENEFICIOS (grid de 4) ===== */
+  .grid-beneficios {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+  }
+  .beneficio {
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    padding: 28px 22px;
+    text-align: center;
+    box-shadow: var(--sombra);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .beneficio:hover { transform: translateY(-6px); box-shadow: var(--sombra-fuerte); }
+  .beneficio .icono {
+    width: 60px; height: 60px; margin: 0 auto 16px;
+    border-radius: 16px;
+    display: grid; place-items: center;
+    font-size: 1.7rem;
+    background: linear-gradient(135deg, rgba(45,108,223,0.15), rgba(18,179,199,0.15));
+  }
+  .beneficio.alt .icono {
+    background: linear-gradient(135deg, rgba(242,183,5,0.2), rgba(255,122,26,0.2));
+  }
+  .beneficio h3 { font-size: 1rem; margin-bottom: 8px; }
+  .beneficio p { color: var(--suave); font-size: 0.87rem; }
+
+  /* ===== CARDS 3 ===== */
+  .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .mini-card {
+    background: var(--blanco); border: 1px solid var(--borde);
+    border-radius: var(--radio); padding: 28px;
+    box-shadow: var(--sombra);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .mini-card:hover { transform: translateY(-6px); box-shadow: var(--sombra-fuerte); }
+  .mini-card .icono {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: grid; place-items: center; font-size: 1.5rem;
+    background: linear-gradient(135deg, rgba(45,108,223,0.14), rgba(18,179,199,0.14));
+    margin-bottom: 16px;
+  }
+  .mini-card.alt .icono {
+    background: linear-gradient(135deg, rgba(242,183,5,0.2), rgba(255,122,26,0.18));
+  }
+  .mini-card h3 { font-size: 1.02rem; margin-bottom: 8px; }
+  .mini-card p { color: var(--suave); font-size: 0.88rem; }
+
+  /* ===== TESTIMONIOS ===== */
+  .testimonio {
+    background: var(--blanco);
+    border-radius: var(--radio);
+    border: 1px solid var(--borde);
+    padding: 30px;
+    box-shadow: var(--sombra);
+    position: relative;
+    transition: transform 0.25s;
+  }
+  .testimonio:hover { transform: translateY(-6px); }
+  .testimonio .comillas {
+    font-size: 3.5rem; line-height: 0.8;
+    color: var(--dorado); font-family: Georgia, serif;
+    margin-bottom: 8px;
+  }
+  .testimonio p { font-size: 0.95rem; color: var(--texto); margin-bottom: 20px; font-style: italic; }
+  .testimonio .autor { display: flex; align-items: center; gap: 12px; }
+  .testimonio .avatar {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--azul), var(--cian));
+    color: #fff; display: grid; place-items: center;
+    font-weight: 800; font-size: 0.95rem;
+  }
+  .testimonio.alt .avatar { background: linear-gradient(135deg, var(--dorado), var(--naranja)); }
+  .testimonio .autor strong { display: block; font-size: 0.92rem; }
+  .testimonio .autor span { font-size: 0.8rem; color: var(--suave); }
+
+  /* ===== BLOG ===== */
+  .blog-card {
+    background: var(--blanco);
+    border-radius: var(--radio);
+    border: 1px solid var(--borde);
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    transition: transform 0.25s;
+    display: flex; flex-direction: column;
+  }
+  .blog-card:hover { transform: translateY(-6px); }
+  .blog-cover {
+    height: 130px;
+    background: linear-gradient(135deg, var(--azul), var(--cian));
+    display: grid; place-items: center;
+    font-size: 2.6rem; color: #fff;
+  }
+  .blog-card.alt .blog-cover { background: linear-gradient(135deg, var(--dorado), var(--naranja)); }
+  .blog-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+  .blog-tag {
+    font-size: 0.72rem; font-weight: 700;
+    color: var(--azul-claro); text-transform: uppercase;
+    letter-spacing: 1px; margin-bottom: 8px;
+  }
+  .blog-body h3 { font-size: 1.02rem; margin-bottom: 10px; }
+  .blog-body p { color: var(--suave); font-size: 0.88rem; flex: 1; margin-bottom: 14px; }
+  .blog-body a { font-weight: 700; font-size: 0.85rem; color: var(--azul-claro); }
+
+  /* ===== FAQ ===== */
+  .faq { max-width: 820px; margin: 0 auto; }
+  .faq-item {
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    margin-bottom: 14px;
+    box-shadow: var(--sombra);
+    overflow: hidden;
+  }
+  .faq-item summary {
+    padding: 20px 24px;
+    font-weight: 700;
+    font-size: 0.98rem;
+    cursor: pointer;
+    list-style: none;
+    display: flex; justify-content: space-between; align-items: center;
+    color: var(--texto);
+    transition: background 0.2s;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: '+';
+    font-size: 1.4rem; color: var(--azul-claro);
+    font-weight: 400; transition: transform 0.25s;
+  }
+  .faq-item[open] summary::after { transform: rotate(45deg); }
+  .faq-item summary:hover { background: var(--gris); }
+  .faq-item p {
+    padding: 0 24px 20px;
+    color: var(--suave);
+    font-size: 0.92rem;
+  }
+
+  /* ===== CTA FINAL ===== */
+  .cta-wrap { padding: 0 0 80px; }
+  .cta-box {
+    background: linear-gradient(135deg, #0d2f63, #1a4ba0 60%, #12b3c7);
+    background-size: 200% 200%;
+    animation: gradShift 12s ease infinite;
+    color: #fff;
+    border-radius: 24px;
+    padding: 56px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+    box-shadow: var(--sombra-fuerte);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-box::before {
+    content: ''; position: absolute; right: -60px; top: -60px;
+    width: 260px; height: 260px; border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+  }
+  .cta-box h2 {
+    font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .cta-box p { opacity: 0.92; max-width: 640px; position: relative; }
+  .cta-box .btn-primary { position: relative; flex-shrink: 0; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #081630; color: #c7d2e5;
+    padding: 56px 0 26px; font-size: 0.9rem;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 34px; margin-bottom: 34px;
+  }
+  footer h4 { color: #fff; font-size: 0.95rem; margin-bottom: 14px; }
+  footer ul { list-style: none; }
+  footer li { margin-bottom: 9px; }
+  footer a { color: #9fb1d1; }
+  footer a:hover { color: var(--dorado); }
+  .footer-brand strong { color: #fff; font-size: 1.08rem; display: block; margin-bottom: 8px; }
+  .footer-brand p { color: #8fa3c6; font-size: 0.85rem; margin-top: 10px; max-width: 320px; }
+  .footer-legal {
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 22px; text-align: center;
+    font-size: 0.8rem; color: #7f93b8;
+  }
+
+  /* ===== ANIMACIÓN FADE-IN ===== */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 960px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .cards-2, .cards-3 { grid-template-columns: 1fr; }
+    .grid-beneficios { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 720px) {
+    .menu-toggle { display: block; }
+    nav ul {
+      position: absolute; top: 100%; left: 0; right: 0;
+      background: var(--blanco); flex-direction: column; gap: 0;
+      border-bottom: 1px solid var(--borde);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+      display: none; padding: 0;
+    }
+    nav ul.open { display: flex; }
+    nav li { border-top: 1px solid var(--borde); width: 100%; }
+    nav a { display: block; padding: 14px 20px; }
+    .nav-cta { margin: 10px 20px; }
+    .grid-beneficios { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .cta-box { padding: 36px 26px; }
+    .hero { padding: 60px 0 90px; }
+  }
+</style>
 </head>
 <body>
 
-<div class="grain" aria-hidden="true"></div>
+<!-- TOPBAR -->
+<div class="topbar">
+  La comunidad de negocios que <strong>conecta, inspira y hace crecer</strong> a las empresas.
+</div>
 
-<div class="topbar">Comunidad independiente · Conecta, aprende y crece con tu negocio</div>
-
-<header class="site-header">
+<!-- HEADER -->
+<header>
   <div class="container nav">
-    <a href="file:///C:/Users/DG/Downloads/deepseek_html_20261207_0922de.html#inicio" class="brand">
-      <span class="brand-mark" aria-hidden="true">PE</span>
-      <span class="brand-text"><strong>Plaza Empresas</strong><small>Comunidad de negocios</small></span>
+    <a href="#inicio" class="logo">
+      <span class="logo-icon">PE</span>
+      <span>
+        <strong>Plaza Empresas</strong>
+        <small>Comunidad de negocios</small>
+      </span>
     </a>
-    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
-    <nav aria-label="Principal">
+    <button class="menu-toggle" aria-label="Abrir menú" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+    <nav>
       <ul id="menu">
-        <li><a href="file:///C:/Users/DG/Downloads/deepseek_html_20261207_0922de.html#comunidad">Comunidad</a></li>
-        <li><a href="file:///C:/Users/DG/Downloads/deepseek_html_20261207_0922de.html#directorio">Directorio</a></li>
-        <li><a href="file:///C:/Users/DG/Downloads/deepseek_html_20261207_0922de.html#eventos">Eventos</a></li>
-        <li><a href="file:///C:/Users/DG/Downloads/deepseek_html_20261207_0922de.html#recursos">Recursos</a></li>
-        <li><a href="file:///C:/Users/DG/Downloads/deepseek_html_20261207_0922de.html#contacto" class="nav-cta">Únete</a></li>
+        <li><a href="#comunidad">Comunidad</a></li>
+        <li><a href="#directorio">Directorio</a></li>
+        <li><a href="#eventos">Eventos</a></li>
+        <li><a href="#recursos">Recursos</a></li>
+        <li><a href="#unete" class="nav-cta">Únete</a></li>
       </ul>
     </nav>
   </div>
@@ -43,352 +518,429 @@
 
 <!-- HERO -->
 <section id="inicio" class="hero">
-  <div class="hero-media" aria-hidden="true"></div>
-  <div class="hero-vignette" aria-hidden="true"></div>
-  <div class="container hero-inner">
-    <div class="hero-copy">
-      <span class="tag">✦ Comunidad abierta y colaborativa</span>
-      <h1>Bienvenido a <em>Plaza Empresas</em></h1>
+  <div class="container hero-grid">
+    <div>
+      <span class="hero-badge"><span class="dot"></span> Comunidad abierta y colaborativa</span>
+      <h1>Bienvenido a <span>Plaza Empresas</span></h1>
       <p>Plaza Empresas es un espacio pensado para conectar negocios, compartir experiencias y acceder a recursos útiles para crecer.</p>
-      <div class="cta-row">
-        <a href="file:///C:/Users/DG/Downloads/deepseek_html_20261207_0922de.html#directorio" class="btn btn-primary">Explorar directorio</a>
-        <a href="file:///C:/Users/DG/Downloads/deepseek_html_20261207_0922de.html#contacto" class="btn btn-ghost">Quiero unirme</a>
-      </div>
-      <div class="hero-meta">
-        <div><strong>3.200+</strong><span>miembros activos</span></div>
-        <div><strong>850+</strong><span>negocios aliados</span></div>
-        <div><strong>140+</strong><span>eventos al año</span></div>
+      <div class="btn-group">
+        <a href="#directorio" class="btn btn-primary">Explorar directorio</a>
+        <a href="#unete" class="btn btn-outline">Quiero unirme</a>
       </div>
     </div>
-    <aside class="hero-aside">
-      <div class="aside-card">
-        <div class="aside-eyebrow">Dentro de Plaza Empresas</div>
-        <h3>Todo lo que necesitas para crecer</h3>
-        <ul class="aside-list">
-          <li>Conexiones que impulsan tu negocio</li>
-          <li>Directorio de empresas y servicios</li>
-          <li>Eventos, talleres y encuentros</li>
-          <li>Recursos prácticos y descargables</li>
-        </ul>
-      </div>
+    <aside class="hero-card">
+      <h3>¿Qué encontrarás en Plaza Empresas?</h3>
+      <ul>
+        <li>Conexiones que impulsan tu negocio</li>
+        <li>Directorio de empresas y servicios</li>
+        <li>Eventos, talleres y encuentros</li>
+        <li>Recursos prácticos para crecer</li>
+        <li>Una comunidad abierta y colaborativa</li>
+      </ul>
     </aside>
   </div>
 </section>
 
-<!-- STATS BAR -->
+<!-- STATS -->
 <div class="container">
-  <div class="stats-bar">
-    <div class="stat"><div class="num" data-target="3200">0</div><div class="lbl">Miembros activos</div></div>
-    <div class="stat"><div class="num" data-target="140">0</div><div class="lbl">Eventos al año</div></div>
-    <div class="stat"><div class="num" data-target="850">0</div><div class="lbl">Negocios aliados</div></div>
-    <div class="stat"><div class="num" data-target="60">0</div><div class="lbl">Recursos disponibles</div></div>
+  <div class="stats">
+    <div class="stat">
+      <div class="num" data-target="3200">0</div>
+      <div class="label">Miembros activos</div>
+    </div>
+    <div class="stat">
+      <div class="num" data-target="140">0</div>
+      <div class="label">Eventos al año</div>
+    </div>
+    <div class="stat">
+      <div class="num" data-target="850">0</div>
+      <div class="label">Negocios aliados</div>
+    </div>
+    <div class="stat">
+      <div class="num" data-target="60">0</div>
+      <div class="label">Recursos disponibles</div>
+    </div>
   </div>
 </div>
 
-<!-- INTRO / COMUNIDAD -->
-<section id="comunidad" class="section intro">
-  <div class="container split">
-    <div class="split-media fade-up">
-      <img src="./index_files/photo-1521737711867-e3b97375f902" width="1000" height="1200" alt="Grupo de profesionales colaborando en un espacio moderno" loading="lazy" decoding="async">
-    </div>
-    <div class="split-copy fade-up">
+<!-- COMUNIDAD -->
+<section id="comunidad">
+  <div class="container">
+    <div class="section-head fade-up">
       <span class="eyebrow">Comunidad</span>
       <h2>Sobre Plaza Empresas</h2>
-      <p class="lead">Plaza Empresas reúne a personas y organizaciones que quieren hacer crecer sus proyectos en un entorno de colaboración, aprendizaje y oportunidades reales.</p>
-      <ul class="checks">
-        <li>Networking entre empresas y profesionales</li>
-        <li>Intercambio de experiencias reales</li>
-        <li>Colaboraciones y alianzas estratégicas</li>
-        <li>Visibilidad para tu negocio o marca</li>
-      </ul>
-      <a href="file:///C:/Users/DG/Downloads/deepseek_html_20261207_0922de.html#directorio" class="link-arrow">Ver el directorio →</a>
+      <p>Plaza Empresas reúne a personas y organizaciones que quieren hacer crecer sus proyectos en un entorno de colaboración, aprendizaje y oportunidades reales.</p>
+    </div>
+    <div class="cards-2">
+      <article class="card fade-up">
+        <h3>Un punto de encuentro</h3>
+        <p>Un lugar para conocer otros negocios, intercambiar ideas y encontrar oportunidades dentro de Plaza Empresas.</p>
+        <ul>
+          <li>Networking entre empresas y profesionales</li>
+          <li>Intercambio de experiencias reales</li>
+          <li>Colaboraciones y alianzas estratégicas</li>
+        </ul>
+      </article>
+      <article class="card alt fade-up">
+        <h3>Hecho para crecer</h3>
+        <p>Contenidos, herramientas y espacios diseñados para emprendedores, pymes y profesionales que buscan nuevos horizontes.</p>
+        <ul>
+          <li>Recursos prácticos y descargables</li>
+          <li>Talleres y formación continua</li>
+          <li>Visibilidad para tu negocio o marca</li>
+        </ul>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- BENEFICIOS (oscuro) -->
-<section class="section dark benefits">
+<!-- BENEFICIOS -->
+<section class="section-alt">
   <div class="container">
-    <div class="section-head center fade-up">
-      <span class="eyebrow light">Beneficios</span>
+    <div class="section-head fade-up">
+      <span class="eyebrow">Beneficios</span>
       <h2>¿Por qué unirte a Plaza Empresas?</h2>
-      <p>Ventajas reales para ti y para tu negocio. Estas son las más valoradas por la comunidad.</p>
+      <p>Ser parte tiene ventajas reales para ti y para tu negocio. Estas son algunas de las más valoradas por la comunidad.</p>
     </div>
-    <div class="benefit-grid">
-      <article class="benefit fade-up">
-        <div class="benefit-icon">◎</div>
+    <div class="grid-beneficios">
+      <div class="beneficio fade-up">
+        <div class="icono">🌐</div>
         <h3>Visibilidad</h3>
         <p>Tu negocio aparece en el directorio y gana presencia dentro de la comunidad.</p>
-      </article>
-      <article class="benefit fade-up">
-        <div class="benefit-icon">◈</div>
+      </div>
+      <div class="beneficio alt fade-up">
+        <div class="icono">🤝</div>
         <h3>Networking real</h3>
-        <p>Conecta con profesionales, clientes y aliados en encuentros presenciales y digitales.</p>
-      </article>
-      <article class="benefit fade-up">
-        <div class="benefit-icon">◐</div>
+        <p>Conecta con otros profesionales, clientes y aliados en encuentros presenciales y digitales.</p>
+      </div>
+      <div class="beneficio fade-up">
+        <div class="icono">🎓</div>
         <h3>Formación</h3>
-        <p>Talleres prácticos y contenidos pensados para hacer crecer tu negocio.</p>
-      </article>
-      <article class="benefit fade-up">
-        <div class="benefit-icon">✦</div>
+        <p>Accede a talleres prácticos y contenidos pensados para hacer crecer tu negocio.</p>
+      </div>
+      <div class="beneficio alt fade-up">
+        <div class="icono">🚀</div>
         <h3>Impulso</h3>
-        <p>Herramientas, plantillas y recursos que te ahorran tiempo y esfuerzo.</p>
-      </article>
+        <p>Recibe herramientas, plantillas y recursos que te ahorran tiempo y esfuerzo.</p>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- DIRECTORIO -->
-<section id="directorio" class="section directory">
+<section id="directorio">
   <div class="container">
     <div class="section-head fade-up">
       <span class="eyebrow">Directorio</span>
       <h2>Directorio de Plaza Empresas</h2>
-      <p>El directorio de Plaza Empresas organiza negocios, servicios y aliados para que encuentres lo que necesitas de forma rápida y clara.</p>
+      <p>El directorio de Plaza Empresas organiza negocios, servicios y aliados para que puedas encontrar lo que necesitas de forma rápida y clara.</p>
     </div>
-    <div class="card-grid-2">
-      <article class="img-card fade-up">
-        <div class="img-wrap"><img src="./index_files/photo-1497366216548-37526070297c" width="900" height="600" alt="Oficina moderna lista para reuniones" loading="lazy" decoding="async"></div>
-        <div class="img-card-body">
-          <h3>Miembros y sus servicios</h3>
-          <p>Empresas y emprendedores que forman parte activa de la comunidad y comparten lo que hacen.</p>
-          <ul class="dot-list">
-            <li>Perfiles de negocios por categoría</li>
-            <li>Servicios y productos destacados</li>
-            <li>Contacto directo con cada miembro</li>
-          </ul>
-        </div>
+    <div class="cards-2">
+      <article class="card fade-up">
+        <h3>Miembros y sus servicios</h3>
+        <p>Empresas y emprendedores que forman parte activa de la comunidad y comparten lo que hacen.</p>
+        <ul>
+          <li>Perfiles de negocios por categoría</li>
+          <li>Servicios y productos destacados</li>
+          <li>Contacto directo con cada miembro</li>
+        </ul>
       </article>
-      <article class="img-card alt fade-up">
-        <div class="img-wrap"><img src="./index_files/photo-1553877522-43269d4ea984" width="900" height="600" alt="Equipo trabajando en conjunto" loading="lazy" decoding="async"></div>
-        <div class="img-card-body">
-          <h3>Aliados y colaboradores</h3>
-          <p>Organizaciones que colaboran con la comunidad para ofrecer recursos, eventos y beneficios exclusivos.</p>
-          <ul class="dot-list">
-            <li>Alianzas estratégicas de largo plazo</li>
-            <li>Beneficios especiales para miembros</li>
-            <li>Actividades y proyectos conjuntos</li>
-          </ul>
-        </div>
+      <article class="card alt fade-up">
+        <h3>Aliados y colaboradores</h3>
+        <p>Organizaciones que colaboran con la comunidad para ofrecer recursos, eventos y beneficios exclusivos.</p>
+        <ul>
+          <li>Alianzas estratégicas de largo plazo</li>
+          <li>Beneficios especiales para miembros</li>
+          <li>Actividades y proyectos conjuntos</li>
+        </ul>
       </article>
     </div>
-  </div>
-</section>
-
-<!-- GALERÍA FULL BLEED -->
-<section class="gallery-sec">
-  <div class="container">
-    <div class="section-head center fade-up">
-      <span class="eyebrow">Galería</span>
-      <h2>Momentos de la comunidad</h2>
-      <p>Un vistazo visual a encuentros, talleres y espacios donde la comunidad se reúne.</p>
-    </div>
-  </div>
-  <div class="gallery">
-    <figure class="g-item g-1 fade-up"><img src="./index_files/photo-1543269865-cbf427effbad" width="900" height="1200" alt="Reunión de trabajo en equipo" loading="lazy" decoding="async"></figure>
-    <figure class="g-item g-2 fade-up"><img src="./index_files/photo-1552581234-26160f608093" width="900" height="600" alt="Personas en coworking" loading="lazy" decoding="async"></figure>
-    <figure class="g-item g-3 fade-up"><img src="./index_files/photo-1522071820081-009f0129c71c" width="900" height="600" alt="Equipo celebrando un logro" loading="lazy" decoding="async"></figure>
-    <figure class="g-item g-4 fade-up"><img src="./index_files/photo-1531482615713-2afd69097998" width="900" height="600" alt="Sesión de lluvia de ideas" loading="lazy" decoding="async"></figure>
-    <figure class="g-item g-5 fade-up"><img src="./index_files/photo-1517245386807-bb43f82c33c4" width="900" height="1200" alt="Networking entre profesionales" loading="lazy" decoding="async"></figure>
   </div>
 </section>
 
 <!-- EVENTOS -->
-<section id="eventos" class="section events">
+<section id="eventos" class="section-alt">
   <div class="container">
     <div class="section-head fade-up">
       <span class="eyebrow">Eventos</span>
       <h2>Eventos de Plaza Empresas</h2>
       <p>Plaza Empresas organiza encuentros, talleres y actividades para aprender, conectar y compartir entre profesionales y empresas.</p>
     </div>
-    <div class="card-grid-3">
-      <article class="img-card fade-up">
-        <div class="img-wrap"><img src="./index_files/photo-1540575467063-178a50c2df87" width="700" height="460" alt="Conferencia con público" loading="lazy" decoding="async"></div>
-        <div class="img-card-body">
-          <span class="pill">Agenda</span>
-          <h3>Calendario de actividades</h3>
-          <p>Consulta las próximas actividades y reserva tu lugar en los encuentros.</p>
-        </div>
+    <div class="cards-3">
+      <article class="mini-card fade-up">
+        <div class="icono">📅</div>
+        <h3>Calendario de actividades</h3>
+        <p>Consulta las próximas actividades y reserva tu lugar en los encuentros de la comunidad.</p>
       </article>
-      <article class="img-card alt fade-up">
-        <div class="img-wrap"><img src="./index_files/photo-1517245386807-bb43f82c33c4(1)" width="700" height="460" alt="Personas conversando en networking" loading="lazy" decoding="async"></div>
-        <div class="img-card-body">
-          <span class="pill">Networking</span>
-          <h3>Encuentros de networking</h3>
-          <p>Espacios informales para conocer otros profesionales y ampliar tu red.</p>
-        </div>
+      <article class="mini-card alt fade-up">
+        <div class="icono">🤝</div>
+        <h3>Encuentros de networking</h3>
+        <p>Espacios informales para conocer otros profesionales y ampliar tu red de contactos.</p>
       </article>
-      <article class="img-card fade-up">
-        <div class="img-wrap"><img src="./index_files/photo-1524178232363-1fb2b075b655" width="700" height="460" alt="Taller formativo" loading="lazy" decoding="async"></div>
-        <div class="img-card-body">
-          <span class="pill">Talleres</span>
-          <h3>Formación práctica</h3>
-          <p>Sesiones formativas sobre temas útiles para el crecimiento de negocios.</p>
-        </div>
+      <article class="mini-card fade-up">
+        <div class="icono">🎓</div>
+        <h3>Talleres prácticos</h3>
+        <p>Sesiones formativas sobre temas útiles para la gestión y el crecimiento de negocios.</p>
       </article>
     </div>
   </div>
 </section>
 
 <!-- RECURSOS -->
-<section id="recursos" class="section resources">
+<section id="recursos">
   <div class="container">
     <div class="section-head fade-up">
       <span class="eyebrow">Recursos</span>
       <h2>Recursos de Plaza Empresas</h2>
       <p>Materiales, guías y herramientas creadas dentro de Plaza Empresas para apoyar el día a día de empresas y emprendedores.</p>
     </div>
-    <div class="card-grid-3">
-      <article class="img-card fade-up">
-        <div class="img-wrap"><img src="./index_files/photo-1456513080510-7bf3a84b82f8" width="700" height="460" alt="Libros y guías apiladas" loading="lazy" decoding="async"></div>
-        <div class="img-card-body"><h3>Guía de bienvenida</h3><p>Una introducción práctica a la comunidad, sus secciones y formas de participar.</p></div>
+    <div class="cards-3">
+      <article class="mini-card fade-up">
+        <div class="icono">📘</div>
+        <h3>Guía de bienvenida</h3>
+        <p>Una introducción práctica a la comunidad, sus secciones y las formas de participar.</p>
       </article>
-      <article class="img-card alt fade-up">
-        <div class="img-wrap"><img src="./index_files/photo-1499951360447-b19be8fe80f5" width="700" height="460" alt="Escritorio con herramientas de trabajo" loading="lazy" decoding="async"></div>
-        <div class="img-card-body"><h3>Herramientas útiles</h3><p>Plantillas y recursos descargables para organizar mejor tu actividad.</p></div>
+      <article class="mini-card alt fade-up">
+        <div class="icono">🧰</div>
+        <h3>Herramientas útiles</h3>
+        <p>Plantillas y recursos descargables para organizar mejor tu actividad empresarial.</p>
       </article>
-      <article class="img-card fade-up">
-        <div class="img-wrap"><img src="./index_files/photo-1499750310107-5fef28a66643" width="700" height="460" alt="Cuaderno con ideas" loading="lazy" decoding="async"></div>
-        <div class="img-card-body"><h3>Ideas y buenas prácticas</h3><p>Artículos breves con consejos y experiencias compartidas por miembros.</p></div>
+      <article class="mini-card fade-up">
+        <div class="icono">💡</div>
+        <h3>Ideas y buenas prácticas</h3>
+        <p>Artículos breves con consejos y experiencias compartidas por otros miembros.</p>
       </article>
     </div>
   </div>
 </section>
 
-<!-- TESTIMONIOS (oscuro) -->
-<section class="section dark testimonials">
+<!-- TESTIMONIOS -->
+<section class="section-alt">
   <div class="container">
-    <div class="section-head center fade-up">
-      <span class="eyebrow light">Testimonios</span>
+    <div class="section-head fade-up">
+      <span class="eyebrow">Testimonios</span>
       <h2>Lo que dicen de Plaza Empresas</h2>
-      <p>Historias reales de personas y negocios que forman parte de la comunidad.</p>
+      <p>Historias reales de personas y negocios que forman parte de la comunidad y comparten su experiencia.</p>
     </div>
-    <div class="testi-grid">
-      <figure class="testi fade-up">
-        <img class="testi-avatar" src="./index_files/photo-1544005313-94ddf0286df2" width="200" height="200" alt="Retrato de María A." loading="lazy" decoding="async">
-        <blockquote>"Encontré aliados para mi negocio en menos de un mes. La comunidad está muy activa."</blockquote>
-        <figcaption><strong>María A.</strong><span>Fundadora de una tienda online</span></figcaption>
-      </figure>
-      <figure class="testi fade-up">
-        <img class="testi-avatar" src="./index_files/photo-1507003211169-0a1dd7228f2d" width="200" height="200" alt="Retrato de José R." loading="lazy" decoding="async">
-        <blockquote>"Los talleres prácticos me ayudaron a ordenar las finanzas de mi emprendimiento."</blockquote>
-        <figcaption><strong>José R.</strong><span>Emprendedor y consultor</span></figcaption>
-      </figure>
-      <figure class="testi fade-up">
-        <img class="testi-avatar" src="./index_files/photo-1438761681033-6461ffad8d80" width="200" height="200" alt="Retrato de Lucía C." loading="lazy" decoding="async">
-        <blockquote>"El directorio me dio visibilidad desde el primer día. Ahora recibo consultas reales."</blockquote>
-        <figcaption><strong>Lucía C.</strong><span>Diseñadora y dueña de estudio</span></figcaption>
-      </figure>
+    <div class="cards-3">
+      <article class="testimonio fade-up">
+        <div class="comillas">"</div>
+        <p>Encontré aliados para mi negocio en menos de un mes. La comunidad está muy activa y siempre hay oportunidades para conectar.</p>
+        <div class="autor">
+          <div class="avatar">MA</div>
+          <div>
+            <strong>María A.</strong>
+            <span>Fundadora de una tienda online</span>
+          </div>
+        </div>
+      </article>
+      <article class="testimonio alt fade-up">
+        <div class="comillas">"</div>
+        <p>Los talleres prácticos me ayudaron a ordenar las finanzas de mi emprendimiento. Son contenidos claros y aplicables.</p>
+        <div class="autor">
+          <div class="avatar">JR</div>
+          <div>
+            <strong>José R.</strong>
+            <span>Emprendedor y consultor</span>
+          </div>
+        </div>
+      </article>
+      <article class="testimonio fade-up">
+        <div class="comillas">"</div>
+        <p>El directorio me dio visibilidad desde el primer día. Ahora recibo consultas de clientes que llegan desde la propia comunidad.</p>
+        <div class="autor">
+          <div class="avatar">LC</div>
+          <div>
+            <strong>Lucía C.</strong>
+            <span>Diseñadora y dueña de estudio</span>
+          </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- BLOG -->
-<section class="section blog">
+<!-- BLOG / NOVEDADES -->
+<section>
   <div class="container">
     <div class="section-head fade-up">
       <span class="eyebrow">Novedades</span>
       <h2>Novedades de Plaza Empresas</h2>
-      <p>Artículos y novedades que mantienen informada a la comunidad sobre lo que está pasando.</p>
+      <p>Noticias, artículos y novedades que mantienen informada a la comunidad sobre lo que está pasando.</p>
     </div>
-    <div class="blog-grid">
-      <article class="feature-post fade-up">
-        <div class="img-wrap"><img src="./index_files/photo-1517245386807-bb43f82c33c4(2)" width="1200" height="800" alt="Networking entre profesionales" loading="lazy" decoding="async"></div>
-        <div class="feature-body">
-          <span class="pill">Comunidad</span>
-          <h3>Cómo aprovechar al máximo los encuentros de networking</h3>
+    <div class="cards-3">
+      <article class="blog-card fade-up">
+        <div class="blog-cover">📰</div>
+        <div class="blog-body">
+          <span class="blog-tag">Comunidad</span>
+          <h3>Cómo aprovechar los encuentros de networking</h3>
           <p>Consejos prácticos para que cada encuentro se convierta en oportunidades reales para tu negocio.</p>
-          <a href="file:///C:/Users/DG/Downloads/deepseek_html_20261207_0922de.html#contacto" class="link-arrow">Leer más →</a>
+          <a href="#">Leer más →</a>
         </div>
       </article>
-      <div class="blog-side">
-        <article class="mini-post fade-up">
-          <div class="img-wrap"><img src="./index_files/photo-1454165804606-c3d57bc86b40" width="600" height="400" alt="Plantillas y documentos" loading="lazy" decoding="async"></div>
-          <div class="mini-body"><span class="pill">Recursos</span><h3>Plantillas que ahorran tiempo</h3><a href="file:///C:/Users/DG/Downloads/deepseek_html_20261207_0922de.html#contacto" class="link-arrow">Leer más →</a></div>
-        </article>
-        <article class="mini-post fade-up">
-          <div class="img-wrap"><img src="./index_files/photo-1522202176988-66273c2fd55f" width="600" height="400" alt="Equipo celebrando logros" loading="lazy" decoding="async"></div>
-          <div class="mini-body"><span class="pill">Historias</span><h3>Miembros creciendo este año</h3><a href="file:///C:/Users/DG/Downloads/deepseek_html_20261207_0922de.html#contacto" class="link-arrow">Leer más →</a></div>
-        </article>
-      </div>
+      <article class="blog-card alt fade-up">
+        <div class="blog-cover">📊</div>
+        <div class="blog-body">
+          <span class="blog-tag">Recursos</span>
+          <h3>Plantillas que ahorran tiempo a las pymes</h3>
+          <p>Una selección de herramientas descargables que pueden usar desde el primer día.</p>
+          <a href="#">Leer más →</a>
+        </div>
+      </article>
+      <article class="blog-card fade-up">
+        <div class="blog-cover">🌟</div>
+        <div class="blog-body">
+          <span class="blog-tag">Historias</span>
+          <h3>Miembros que están creciendo este año</h3>
+          <p>Un recorrido por los proyectos y trayectorias que inspiran dentro de la comunidad.</p>
+          <a href="#">Leer más →</a>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
 <!-- FAQ -->
-<section class="section faq-sec">
+<section class="section-alt">
   <div class="container">
-    <div class="section-head center fade-up">
+    <div class="section-head fade-up">
       <span class="eyebrow">Preguntas frecuentes</span>
       <h2>Dudas comunes, respuestas claras</h2>
+      <p>Las preguntas que más se hacen quienes están considerando unirse a la comunidad.</p>
     </div>
     <div class="faq">
-      <details class="faq-item fade-up"><summary>¿Qué es exactamente esta comunidad?</summary><p>Plaza Empresas es una comunidad independiente para empresas, emprendedores y profesionales que buscan conectar, aprender y crecer juntos.</p></details>
-      <details class="faq-item fade-up"><summary>¿Tiene algún costo formar parte?</summary><p>Existen niveles gratuitos y planes opcionales con beneficios adicionales.</p></details>
-      <details class="faq-item fade-up"><summary>¿Cómo puedo aparecer en el directorio?</summary><p>Al unirte, completas el perfil de tu negocio con servicios y datos de contacto.</p></details>
-      <details class="faq-item fade-up"><summary>¿Puedo participar en los eventos sin ser miembro?</summary><p>Algunos eventos son abiertos al público y otros son exclusivos para miembros.</p></details>
-      <details class="faq-item fade-up"><summary>¿Dónde puedo hacer mis preguntas?</summary><p>Desde la sección de contacto puedes escribir al equipo de la comunidad.</p></details>
+      <details class="faq-item fade-up">
+        <summary>¿Qué es exactamente esta comunidad?</summary>
+        <p>Plaza Empresas es una comunidad independiente para empresas, emprendedores y profesionales que buscan conectar, aprender y crecer juntos.</p>
+      </details>
+      <details class="faq-item fade-up">
+        <summary>¿Tiene algún costo formar parte?</summary>
+        <p>Existen niveles gratuitos y planes opcionales con beneficios adicionales. Cada nivel se explica con claridad antes de unirte.</p>
+      </details>
+      <details class="faq-item fade-up">
+        <summary>¿Cómo puedo aparecer en el directorio?</summary>
+        <p>Al unirte, puedes completar el perfil de tu negocio con servicios, categoría y datos de contacto para que otros miembros te encuentren.</p>
+      </details>
+      <details class="faq-item fade-up">
+        <summary>¿Puedo participar en los eventos sin ser miembro?</summary>
+        <p>Algunos eventos son abiertos al público y otros son exclusivos para miembros. En el calendario se indica el acceso de cada uno.</p>
+      </details>
+      <details class="faq-item fade-up">
+        <summary>¿Dónde puedo hacer mis preguntas?</summary>
+        <p>Desde la sección de contacto puedes escribir al equipo de la comunidad. También hay canales internos para miembros activos.</p>
+      </details>
     </div>
   </div>
 </section>
 
-<!-- CONTACTO -->
-<section id="contacto" class="section contact">
-  <div class="container contact-wrap">
-    <div class="contact-copy fade-up">
-      <span class="eyebrow">Contacto</span>
-      <h2>Escríbenos</h2>
-      <p>Cuéntanos sobre tu negocio y te responderemos a la brevedad. Si prefieres, también puedes escribirnos a <a href="mailto:hola@plazaempresas.example">hola@plazaempresas.example</a>.</p>
-      <ul class="checks tight">
-        <li>Respuesta en menos de 48 h</li>
-        <li>Atención personalizada</li>
-        <li>Sin spam, sin letra pequeña</li>
-      </ul>
+<!-- CTA FINAL -->
+<div class="cta-wrap">
+  <div class="container">
+    <div class="cta-box fade-up">
+      <div>
+        <h2>Únete a Plaza Empresas</h2>
+        <p>Formar parte de Plaza Empresas te permite conectar con otros negocios, participar en eventos y acceder a recursos pensados para crecer.</p>
+      </div>
+      <a href="#" class="btn btn-primary">Quiero unirme</a>
     </div>
-    <form id="form-contacto" class="form-card fade-up" action="file:///C:/contacto" method="post" novalidate="">
-      <input type="hidden" id="form-ts" name="ts" value="">
-      <div class="hp-field" aria-hidden="true"><label for="website">No rellenar</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
-      <div class="field"><label for="nombre">Nombre *</label><input type="text" id="nombre" name="nombre" required="" minlength="2" maxlength="60" autocomplete="name" aria-describedby="err-nombre"><span class="error" id="err-nombre" role="alert"></span></div>
-      <div class="field"><label for="email">Correo *</label><input type="email" id="email" name="email" required="" maxlength="120" autocomplete="email" aria-describedby="err-email"><span class="error" id="err-email" role="alert"></span></div>
-      <div class="field"><label for="empresa">Empresa (opcional)</label><input type="text" id="empresa" name="empresa" maxlength="80" autocomplete="organization" aria-describedby="err-empresa"><span class="error" id="err-empresa" role="alert"></span></div>
-      <div class="field"><label for="mensaje">Mensaje *</label><textarea id="mensaje" name="mensaje" required="" minlength="10" maxlength="800" rows="5" aria-describedby="err-mensaje"></textarea><span class="error" id="err-mensaje" role="alert"></span></div>
-      <button type="submit" id="btn-enviar" class="btn btn-primary">Enviar mensaje</button>
-      <p id="form-status" class="status" role="status" aria-live="polite"></p>
-    </form>
   </div>
-</section>
-
-<!-- CTA FULL -->
-<section class="cta-full">
-  <div class="cta-bg" aria-hidden="true"></div>
-  <div class="container cta-inner fade-up">
-    <span class="tag light">✦ Última llamada</span>
-    <h2>Únete a Plaza Empresas</h2>
-    <p>Formar parte de Plaza Empresas te permite conectar con otros negocios, participar en eventos y acceder a recursos pensados para crecer.</p>
-    <a href="file:///C:/Users/DG/Downloads/deepseek_html_20261207_0922de.html#contacto" class="btn btn-primary">Quiero unirme</a>
-  </div>
-</section>
+</div>
 
 </main>
 
-<footer class="site-footer">
+<!-- FOOTER -->
+<footer>
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="file:///C:/Users/DG/Downloads/deepseek_html_20261207_0922de.html#inicio" class="brand light">
-          <span class="brand-mark" aria-hidden="true">PE</span>
-          <span class="brand-text"><strong>Plaza Empresas</strong><small>Comunidad de negocios</small></span>
-        </a>
-        <p>Plaza Empresas es una comunidad independiente para empresas, emprendedores y profesionales que buscan conectar y crecer.</p>
+        <strong>Plaza Empresas</strong>
+        <p>Comunidad independiente para empresas, emprendedores y profesionales que buscan conectar y crecer.</p>
       </div>
-      <div><h4>Secciones</h4><ul><li><a href="file:///C:/Users/DG/Downloads/deepseek_html_20261207_0922de.html#comunidad">Comunidad</a></li><li><a href="file:///C:/Users/DG/Downloads/deepseek_html_20261207_0922de.html#directorio">Directorio</a></li><li><a href="file:///C:/Users/DG/Downloads/deepseek_html_20261207_0922de.html#eventos">Eventos</a></li><li><a href="file:///C:/Users/DG/Downloads/deepseek_html_20261207_0922de.html#recursos">Recursos</a></li></ul></div>
-      <div><h4>Contenido</h4><ul><li><a href="file:///C:/Users/DG/Downloads/deepseek_html_20261207_0922de.html#contacto">Contacto</a></li><li><a href="file:///C:/Users/DG/Downloads/deepseek_html_20261207_0922de.html#">Novedades</a></li><li><a href="file:///C:/Users/DG/Downloads/deepseek_html_20261207_0922de.html#">Preguntas frecuentes</a></li></ul></div>
-      <div><h4>Legal</h4><ul><li><a href="file:///C:/Users/DG/Downloads/deepseek_html_20261207_0922de.html#">Aviso legal</a></li><li><a href="file:///C:/Users/DG/Downloads/deepseek_html_20261207_0922de.html#">Privacidad</a></li><li><a href="file:///C:/Users/DG/Downloads/.well-known/security.txt">Seguridad</a></li></ul></div>
+      <div>
+        <h4>Secciones</h4>
+        <ul>
+          <li><a href="#comunidad">Comunidad</a></li>
+          <li><a href="#directorio">Directorio</a></li>
+          <li><a href="#eventos">Eventos</a></li>
+          <li><a href="#recursos">Recursos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contenido</h4>
+        <ul>
+          <li><a href="#">Testimonios</a></li>
+          <li><a href="#">Novedades</a></li>
+          <li><a href="#">Preguntas frecuentes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Aviso legal</a></li>
+          <li><a href="#">Privacidad</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ul>
+      </div>
     </div>
-    <div class="footer-legal">Comunidad independiente. Los nombres y marcas mencionados pertenecen a sus respectivos titulares.</div>
+    <div class="footer-legal">
+      Comunidad independiente. Los nombres y marcas mencionados pertenecen a sus respectivos titulares.
+    </div>
   </div>
 </footer>
 
+<script>
+  // Menú móvil
+  document.querySelectorAll('#menu a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('menu').classList.remove('open');
+    });
+  });
 
-</body></html>
+  // Scroll suave
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Fade-in al hacer scroll
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+  // Contador animado de estadísticas
+  const stats = document.querySelectorAll('.num[data-target]');
+  const statObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.target, 10);
+        let current = 0;
+        const duration = 1400;
+        const start = performance.now();
+        const step = (now) => {
+          const progress = Math.min((now - start) / duration, 1);
+          current = Math.floor(progress * target);
+          el.textContent = current.toLocaleString('es-VE') + (progress === 1 ? '+' : '');
+          if (progress < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+        statObs.unobserve(el);
+      }
+    });
+  }, { threshold: 0.4 });
+  stats.forEach(el => statObs.observe(el));
+</script>
+
+</body>
+</html>
