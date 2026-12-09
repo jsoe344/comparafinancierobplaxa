@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contacto | Cimiento Industrial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="index.html"><strong>Cimiento Industrial</strong><span>Contacto comercial</span></a>
+      <nav class="nav-links">
+        <a href="materiales.html">Materiales</a>
+        <a href="venta.html">Venta industrial</a>
+        <a href="marco-legal.html">Marco legal</a>
+        <a class="active" href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
+  <section class="page-hero">
+    <div class="container">
+      <p class="kicker">Pedidos de volumen</p>
+      <h1>Cotización</h1>
+      <p data-config="direccion">Atención comercial en Colombia</p>
+      <p><a data-mail href="mailto:comercial@cimientoindustrial.com">comercial@cimientoindustrial.com</a></p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container" style="max-width:720px">
+      <form id="contactForm">
+        <div><label for="empresa">Empresa</label><input id="empresa" required placeholder="Razón social" /></div>
+        <div><label for="nit">NIT</label><input id="nit" placeholder="900.000.000-0" /></div>
+        <div><label for="correo">Correo</label><input id="correo" type="email" required placeholder="compras@empresa.com" /></div>
+        <div><label for="material">Material</label>
+          <select id="material">
+            <option>Cemento o concreto</option>
+            <option>Acero de refuerzo</option>
+            <option>Agregados</option>
+            <option>Cerramiento o cubierta</option>
+            <option>Instalaciones</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div><label for="mensaje">Cantidades, obra y ciudad de entrega</label><textarea id="mensaje" required></textarea></div>
+        <button class="btn" type="submit">Enviar solicitud</button>
+        <p class="note" id="formNote"></p>
+      </form>
+    </div>
+  </section>
+  <footer class="footer"><div class="container footer-row"><a href="index.html">Inicio</a><a href="marco-legal.html">Marco legal</a></div></footer>
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
